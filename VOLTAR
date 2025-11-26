@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Você pode voltar agora!</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: #0b1220;
+      --text: #e6eef8;
+      --muted: #a8b3c9;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #071027 0%, #0b1630 100%);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      padding:28px 36px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      max-width:720px;
+      width:100%;
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size:2.1rem;
+      letter-spacing:0.2px;
+    }
+    #datetime{
+      margin:0;
+      font-size:1.05rem;
+      color:var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, "Roboto Mono", monospace;
+    }
+    small.note{
+      display:block;
+      margin-top:14px;
+      color:#7f8aa3;
+      font-size:.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Mensagem e horário de acesso">
+      <h1>Você pode voltar agora!</h1>
+      <p id="datetime" aria-live="polite">Carregando data e hora…</p>
+      <small class="note">Horário local do navegador (atualiza automaticamente).</small>
+    </div>
+  </div>
+
+  <script>
+    // Função para formatar e exibir data/hora em pt-BR
+    function updateDateTime() {
+      const now = new Date();
+      // Opções de formatação: ex. "quarta-feira, 26 de novembro de 2025 às 19:35:12"
+      const opts = {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      const formatted = now.toLocaleString('pt-BR', opts);
+      document.getElementById('datetime').textContent = formatted;
+    }
+
+    // Atualiza imediatamente e depois a cada segundo
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+</body>
+</html>
